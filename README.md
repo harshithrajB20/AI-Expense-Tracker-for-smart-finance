@@ -1,106 +1,279 @@
-# AI-Expense-Tracker-for-smart-finance
-AI-Powered Expense Tracker
-This is not just another expense tracker. This application leverages a suite of six specialized machine learning models to provide deep, actionable insights into your financial health. From predicting disposable income to detecting overspending and recommending personalized budgets, this tool is designed to be your intelligent financial co-pilot
+# AI-Powered Expense Tracker for Smart Finance
 
-Table of Contents
-The AI Core: Six Intelligent Models
-Tech Stack & Architecture
-Setup and Installation
-Future Improvements
-Contact
-The AI Core: Six Intelligent Models
-The power of this application lies in its ensemble of machine learning models, each trained for a specific financial analysis task.
+### An Intelligent Financial Management System Powered by Machine Learning
 
-1. Random Forest Regressor – Expense Prediction Model
-This model is designed to predict users' disposable income based on key financial indicators such as income, rent, savings efficiency, and essential/non-essential expenses. By leveraging the Random Forest Regressor, it provides accurate, continuous predictions of how much money a user will have left after covering their expenses. This helps in proactive financial planning and budgeting.
+An AI-powered personal finance management application designed to help users understand, monitor, and optimize their financial health. Unlike traditional expense trackers, this application integrates **six specialized Machine Learning models** to deliver predictive insights, detect unusual spending patterns, evaluate financial health, and generate personalized budgeting recommendations.
 
-2. XGBoost Classifier – Overspending Detection Model
-The XGBoost Classifier is used to flag users who are likely overspending. It analyzes behavioral and financial features like total expenses, rent-to-income ratio, and savings efficiency to classify users into two categories: Overspending or Not Overspending. This model enables real-time alerts, encouraging users to manage expenses before it becomes a problem.
+The platform combines data-driven analytics with intelligent financial recommendations to help users make informed financial decisions, improve savings habits, and manage expenses more effectively.
 
-3. Isolation Forest – Anomaly Detection in Financial Behavior
-This model automatically detects users with unusual financial behavior by analyzing patterns in their income, expenses, savings efficiency, and expense ratios. It flags anomalies such as excessive spending or poor saving habits — even without needing predefined labels. Unlike a regression model, it doesn’t predict values. Instead, it classifies data points as normal or anomalous using unsupervised learning.
+---
 
-4. Decision Tree Classifier – Savings Target Efficiency
-This model is a binary classification decision tree trained to predict if a person meets their savings goals. Instead of predicting exact savings amounts (regression), it predicts a simple yes/no outcome — did they achieve their target or not? This is better for quick, actionable insights. The model achieves near-perfect accuracy by focusing mainly on disposable income and potential savings, showing these are critical signals for saving success.
+## Key Features
 
-5. XGBoost Regressor – Financial Health Score
-This model uses XGBoost’s gradient boosting regression to predict a composite Financial Health Score over monthly user data. Unlike simple regressors, XGBoost builds an ensemble of decision trees iteratively to capture complex, nonlinear relationships between income, expenses, debt, and savings efficiency, achieving an R² of 0.97. This approach is essential for modeling the nuanced and fluctuating nature of individual financial health.
+- **Expense & Disposable Income Prediction:** Predicts disposable income based on income, rent, savings, and spending patterns.
+- **Overspending Detection:** Identifies potential overspending behaviour and helps users recognize unhealthy financial habits.
+- **Financial Anomaly Detection:** Detects unusual financial patterns using unsupervised machine learning.
+- **Savings Goal Evaluation:** Evaluates whether users are on track to achieve their savings targets.
+- **Financial Health Scoring:** Generates a predictive financial health score using multiple financial indicators.
+- **Personalized Budget Recommendations:** Provides tailored spending and savings recommendations based on individual financial behaviour.
 
-6. Random Forest Regressor – Personalized Spending Recommender
-This model uses machine learning to help users plan their budgets more effectively. It uses a dataset of user financials, engineers features like savings gap and expense ratios, and then groups users into behavioral clusters. A Random Forest Regressor predicts how much a user should aim to save, and finally, it generates spending recommendations (Rent, Groceries, Savings, etc.) tailored to the user’s income level and habits.
+---
 
-Tech Stack & Architecture
-This project utilizes a modern, full-stack architecture to deliver a seamless experience.
+## The AI Core: Six Machine Learning Models
 
-Frontend: Streamlit (For rapid, data-centric UI development)
-Backend: Django & Django REST Framework (For robust business logic and API creation)
-Database: MySQL (For reliable and scalable data storage)
-Machine Learning: Scikit-learn, XGBoost, Pandas, NumPy
-Application Flow
-The user interacts with the Streamlit frontend.
-Streamlit sends API requests to the Django backend.
-Django queries the MySQL database for the required user financial data.
-Django loads the appropriate pre-trained ML model (.pkl or .joblib file).
-The data is passed to the model, which returns a prediction, classification, or score.
-Django sends the result back to the Streamlit frontend, which visualizes the insight for the user.
-Setup and Installation
-This is a full-stack application. Follow these steps carefully to set up the environment.
+The application uses six specialized ML models, each designed to address a different aspect of personal financial management.
 
-Prerequisites
-Python 3.8+
-Git
-MySQL Server: You must have a MySQL server instance installed and running on your machine.
-1. Clone the Repository
+### 1. Random Forest Regressor – Disposable Income Prediction
+
+Predicts a user's disposable income by analysing key financial indicators, including:
+
+- Monthly income
+- Rent and essential expenses
+- Non-essential expenses
+- Savings efficiency
+
+The model helps users estimate the amount of money available after accounting for their financial commitments, supporting better financial planning.
+
+### 2. XGBoost Classifier – Overspending Detection
+
+Identifies users who may be exhibiting overspending behaviour.
+
+The model analyses financial and behavioural indicators such as:
+
+- Total monthly expenses
+- Rent-to-income ratio
+- Savings efficiency
+- Spending patterns
+
+It classifies financial behaviour into two categories: **Overspending** and **Not Overspending**, enabling proactive financial awareness.
+
+### 3. Isolation Forest – Financial Anomaly Detection
+
+Uses unsupervised machine learning to identify unusual financial behaviour without requiring predefined anomaly labels.
+
+It analyses income, expenses, savings efficiency, and expense ratios to identify potentially abnormal financial patterns, including excessive spending and irregular savings behaviour.
+
+### 4. Decision Tree Classifier – Savings Goal Evaluation
+
+Evaluates whether users are likely to achieve their savings targets.
+
+The model considers factors such as disposable income and potential savings to classify savings performance into:
+
+- Savings Target Achieved
+- Savings Target Not Achieved
+
+This provides a straightforward way to assess savings efficiency and identify opportunities for improvement.
+
+### 5. XGBoost Regressor – Financial Health Score Prediction
+
+Predicts a composite Financial Health Score using monthly financial data.
+
+The model captures complex relationships between:
+
+- Income
+- Expenses
+- Debt
+- Savings efficiency
+
+The implemented model achieved an **R² score of 0.97** on the reported evaluation dataset, demonstrating strong predictive performance. Actual performance may vary across datasets.
+
+### 6. Random Forest Regressor – Personalized Spending Recommendations
+
+Generates personalized budgeting and savings recommendations based on users' financial profiles.
+
+The model incorporates:
+
+- Financial feature engineering
+- Savings gap analysis
+- Expense ratios
+- Behavioural clustering
+- Savings prediction
+
+It supports personalized spending allocation across categories such as rent, groceries, savings, and other expenses.
+
+---
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | Streamlit |
+| Backend | Python, Django |
+| API Development | Django REST Framework |
+| Database | MySQL |
+| Machine Learning | Scikit-learn, XGBoost |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Pickle / Joblib |
+| Version Control | Git, GitHub |
+
+---
+
+## System Architecture
+
+The application follows a full-stack architecture integrating a Streamlit frontend, Django backend, MySQL database, and machine learning models.
+
+### Application Workflow
+
+1. **User Interaction:** Users interact with the Streamlit frontend to enter and view their financial information.
+2. **API Communication:** Streamlit sends requests to the Django REST Framework backend.
+3. **Data Management:** Django retrieves and manages the required financial information through MySQL.
+4. **Model Processing:** The backend loads the appropriate pre-trained machine learning model.
+5. **Prediction & Analysis:** Financial data is processed to generate predictions, classifications, scores, and recommendations.
+6. **Result Visualization:** The backend returns the results to Streamlit for presentation through the user interface.
+
+---
+
+## Project Setup & Installation
+
+Follow the instructions below to configure and run the application locally.
+
+### Prerequisites
+
+Ensure the following tools are installed:
+
+- Python 3.8 or above
+- Git
+- MySQL Server
+- pip (Python package manager)
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/harshithrajB20/AI-Expense-Tracker.git
-cd AI-Powered-Expense-Tracker
-2. Backend Setup (Django & MySQL)
-This sets up the database, dependencies, and API server.
 
-Navigate to Backend & Create Virtual Environment:
+cd AI-Expense-Tracker
+```
 
+### 2. Backend Setup
+
+Navigate to the backend directory and create a virtual environment.
+
+```bash
 cd Expense-Tracker
+
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-Install Python Dependencies:
+```
 
+Activate the virtual environment.
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+Install the required dependencies.
+
+```bash
 pip install -r requirements.txt
-Set Up MySQL Database:
-Log in to your MySQL server.
+```
 
-Create a new database for the project: CREATE DATABASE budget_db;
+### 3. Database Configuration
 
-Create a .env file in the /backend directory to store your database credentials securely. Add the following content in setting.py, replacing the placeholder values:
+Start your MySQL server and create the project database.
 
+```sql
+CREATE DATABASE budget_db;
+```
+
+Configure your database credentials using environment variables in a `.env` file.
+
+```env
 DB_NAME=budget_db
 DB_USER=your_mysql_user
 DB_PASSWORD=your_mysql_password
 DB_HOST=localhost
 DB_PORT=3306
-Ensure your Django settings.py is configured to read from this .env file.
+```
 
-Run Database Migrations:
+Ensure Django is configured to load these environment variables.
+
+**Important:** Never commit your `.env` file or database credentials to GitHub.
+
+### 4. Apply Database Migrations
+
+```bash
+python manage.py makemigrations
 
 python manage.py migrate
-Make migration
+```
 
-python manage.py makemigrations
-Start the Django Server: The backend will run on http://127.0.0.1:8000
+### 5. Start the Django Backend
 
+```bash
 python manage.py runserver
-Frontend Setup (Streamlit) This sets up the user interface. Open a new terminal for this part.
-Navigate to Frontend & Install Dependencies: From the project root directory
+```
 
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+### 6. Frontend Setup
+
+Open a separate terminal and navigate to the frontend directory from the project root.
+
+```bash
 cd frontend
+```
+
+Install the frontend dependencies.
+
+```bash
 pip install -r requirements.txt
-Start the Streamlit App: The frontend will run on http://localhost:8501
+```
 
+Start the Streamlit application.
+
+```bash
 streamlit run main.py
-Usage With both servers running, open your browser and navigate to http://localhost:8501 to use the application.
-Future Improvements
-Real-time Data Ingestion: Connect to bank accounts via APIs like Plaid for automatic transaction updates.
+```
 
-Enhanced Visualizations: Use more advanced charting libraries for deeper data exploration.
+Frontend URL:
 
-Mobile Application: Develop a native mobile app for on-the-go expense tracking.
+`http://localhost:8501`
 
-Cloud Deployment: Deploy the entire stack to a cloud provider like AWS or GCP.
+### 7. Run the Application
+
+Ensure both the Django backend and Streamlit frontend are running.
+
+Open your browser and navigate to:
+
+`http://localhost:8501`
+
+You can now interact with the AI-powered expense tracking application.
+
+---
+
+## Future Enhancements
+
+The project can be extended with the following capabilities:
+
+- **Real-Time Financial Data Integration:** Integrate banking APIs such as Plaid, where available, for automated transaction tracking.
+- **Advanced Data Visualization:** Introduce enhanced dashboards and interactive visualizations for deeper financial insights.
+- **Mobile Application:** Develop a dedicated mobile application for convenient financial management.
+- **Cloud Deployment:** Deploy the application using cloud platforms such as AWS or Google Cloud.
+- **Enhanced Model Evaluation:** Continuously evaluate and improve model performance using additional datasets and validation techniques.
+
+---
+
+## Project Objective
+
+The primary objective of this project is to demonstrate how Artificial Intelligence and Machine Learning can be applied to personal financial management.
+
+By combining predictive analytics, anomaly detection, and personalized recommendations, the application aims to transform traditional expense tracking into a more intelligent and proactive financial planning experience.
+
+---
+
+## Author
+
+**Harshith Raj**
+
+GitHub: [@harshithrajB20](https://github.com/harshithrajB20)
+
+---
+
+*Developed as an AI-powered full-stack project integrating Machine Learning, Django, Streamlit, and MySQL.*
